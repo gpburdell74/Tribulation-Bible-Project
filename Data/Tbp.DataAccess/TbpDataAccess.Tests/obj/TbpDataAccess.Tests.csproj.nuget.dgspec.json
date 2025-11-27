@@ -1,0 +1,475 @@
+{
+  "format": 1,
+  "restore": {
+    "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\Data\\Tbp.DataAccess\\TbpDataAccess.Tests\\TbpDataAccess.Tests.csproj": {}
+  },
+  "projects": {
+    "D:\\Adaptive.Intelligence\\Framework\\Adaptive.Intelligence.Csv\\Adaptive.Intelligence.Csv.csproj": {
+      "version": "0.92.100.1",
+      "restore": {
+        "projectUniqueName": "D:\\Adaptive.Intelligence\\Framework\\Adaptive.Intelligence.Csv\\Adaptive.Intelligence.Csv.csproj",
+        "projectName": "Sam.Jones.Adaptive.Intelligence.Csv",
+        "projectPath": "D:\\Adaptive.Intelligence\\Framework\\Adaptive.Intelligence.Csv\\Adaptive.Intelligence.Csv.csproj",
+        "packagesPath": "D:\\NuGet",
+        "outputPath": "D:\\Adaptive.Intelligence\\Framework\\Adaptive.Intelligence.Csv\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "D:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\gpbur\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "D:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "D:\\Adaptive.Intelligence\\Framework\\Adaptive.Intelligence.Unsafe\\Adaptive.Intelligence.Unsafe.csproj": {
+                "projectPath": "D:\\Adaptive.Intelligence\\Framework\\Adaptive.Intelligence.Unsafe\\Adaptive.Intelligence.Unsafe.csproj"
+              },
+              "D:\\Adaptive.Intelligence\\Framework\\Shared Code Library\\Adaptive.Intelligence.Shared\\Adaptive.Intelligence.Shared.csproj": {
+                "projectPath": "D:\\Adaptive.Intelligence\\Framework\\Shared Code Library\\Adaptive.Intelligence.Shared\\Adaptive.Intelligence.Shared.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\Adaptive.Intelligence\\Framework\\Adaptive.Intelligence.Unsafe\\Adaptive.Intelligence.Unsafe.csproj": {
+      "version": "0.92.100.1",
+      "restore": {
+        "projectUniqueName": "D:\\Adaptive.Intelligence\\Framework\\Adaptive.Intelligence.Unsafe\\Adaptive.Intelligence.Unsafe.csproj",
+        "projectName": "Sam.Jones.Adaptive.Intelligence.Unsafe",
+        "projectPath": "D:\\Adaptive.Intelligence\\Framework\\Adaptive.Intelligence.Unsafe\\Adaptive.Intelligence.Unsafe.csproj",
+        "packagesPath": "D:\\NuGet",
+        "outputPath": "D:\\Adaptive.Intelligence\\Framework\\Adaptive.Intelligence.Unsafe\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "D:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\gpbur\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "D:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "D:\\Adaptive.Intelligence\\Framework\\Shared Code Library\\Adaptive.Intelligence.Shared\\Adaptive.Intelligence.Shared.csproj": {
+                "projectPath": "D:\\Adaptive.Intelligence\\Framework\\Shared Code Library\\Adaptive.Intelligence.Shared\\Adaptive.Intelligence.Shared.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\Adaptive.Intelligence\\Framework\\Shared Code Library\\Adaptive.Intelligence.Shared\\Adaptive.Intelligence.Shared.csproj": {
+      "version": "0.91.200.22",
+      "restore": {
+        "projectUniqueName": "D:\\Adaptive.Intelligence\\Framework\\Shared Code Library\\Adaptive.Intelligence.Shared\\Adaptive.Intelligence.Shared.csproj",
+        "projectName": "Sam.Jones.Adaptive.Intelligence.Shared",
+        "projectPath": "D:\\Adaptive.Intelligence\\Framework\\Shared Code Library\\Adaptive.Intelligence.Shared\\Adaptive.Intelligence.Shared.csproj",
+        "packagesPath": "D:\\NuGet",
+        "outputPath": "D:\\Adaptive.Intelligence\\Framework\\Shared Code Library\\Adaptive.Intelligence.Shared\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "D:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\gpbur\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "D:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.NET.ILLink.Tasks": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.10, )",
+              "autoReferenced": true
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.3, )"
+            },
+            "System.CodeDom": {
+              "target": "Package",
+              "version": "[9.0.7, )"
+            },
+            "System.Drawing.Common": {
+              "target": "Package",
+              "version": "[9.0.7, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\Data\\Tbp.DataAccess\\Tbp.DataAccess\\Tbp.DataAccess.csproj": {
+      "version": "0.5.100.1",
+      "restore": {
+        "projectUniqueName": "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\Data\\Tbp.DataAccess\\Tbp.DataAccess\\Tbp.DataAccess.csproj",
+        "projectName": "Tbp.DataAccess",
+        "projectPath": "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\Data\\Tbp.DataAccess\\Tbp.DataAccess\\Tbp.DataAccess.csproj",
+        "packagesPath": "D:\\NuGet",
+        "outputPath": "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\Data\\Tbp.DataAccess\\Tbp.DataAccess\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "D:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\gpbur\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "D:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "D:\\Adaptive.Intelligence\\Framework\\Adaptive.Intelligence.Csv\\Adaptive.Intelligence.Csv.csproj": {
+                "projectPath": "D:\\Adaptive.Intelligence\\Framework\\Adaptive.Intelligence.Csv\\Adaptive.Intelligence.Csv.csproj"
+              },
+              "D:\\Adaptive.Intelligence\\Framework\\Shared Code Library\\Adaptive.Intelligence.Shared\\Adaptive.Intelligence.Shared.csproj": {
+                "projectPath": "D:\\Adaptive.Intelligence\\Framework\\Shared Code Library\\Adaptive.Intelligence.Shared\\Adaptive.Intelligence.Shared.csproj"
+              },
+              "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\IO\\Tbp.IO\\Tbp.IO.csproj": {
+                "projectPath": "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\IO\\Tbp.IO\\Tbp.IO.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\Data\\Tbp.DataAccess\\TbpDataAccess.Tests\\TbpDataAccess.Tests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\Data\\Tbp.DataAccess\\TbpDataAccess.Tests\\TbpDataAccess.Tests.csproj",
+        "projectName": "TbpDataAccess.Tests",
+        "projectPath": "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\Data\\Tbp.DataAccess\\TbpDataAccess.Tests\\TbpDataAccess.Tests.csproj",
+        "packagesPath": "D:\\NuGet",
+        "outputPath": "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\Data\\Tbp.DataAccess\\TbpDataAccess.Tests\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "D:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\gpbur\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "D:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\Data\\Tbp.DataAccess\\Tbp.DataAccess\\Tbp.DataAccess.csproj": {
+                "projectPath": "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\Data\\Tbp.DataAccess\\Tbp.DataAccess\\Tbp.DataAccess.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Microsoft.NET.Test.Sdk": {
+              "target": "Package",
+              "version": "[18.0.1, )"
+            },
+            "coverlet.collector": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[6.0.4, )"
+            },
+            "xunit": {
+              "target": "Package",
+              "version": "[2.9.3, )"
+            },
+            "xunit.runner.visualstudio": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[3.1.5, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\IO\\Tbp.IO\\Tbp.IO.csproj": {
+      "version": "0.5.100.1",
+      "restore": {
+        "projectUniqueName": "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\IO\\Tbp.IO\\Tbp.IO.csproj",
+        "projectName": "Tbp.IO",
+        "projectPath": "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\IO\\Tbp.IO\\Tbp.IO.csproj",
+        "packagesPath": "D:\\NuGet",
+        "outputPath": "D:\\Adaptive.Intelligence\\Tribulation Bible Project\\IO\\Tbp.IO\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "D:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\gpbur\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "D:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "D:\\Adaptive.Intelligence\\Framework\\Shared Code Library\\Adaptive.Intelligence.Shared\\Adaptive.Intelligence.Shared.csproj": {
+                "projectPath": "D:\\Adaptive.Intelligence\\Framework\\Shared Code Library\\Adaptive.Intelligence.Shared\\Adaptive.Intelligence.Shared.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

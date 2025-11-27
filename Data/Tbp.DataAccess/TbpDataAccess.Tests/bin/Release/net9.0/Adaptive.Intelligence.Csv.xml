@@ -1,0 +1,1862 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Adaptive.Intelligence.Csv</name>
+    </assembly>
+    <members>
+        <member name="T:Adaptive.Intelligence.Csv.Attributes.HeaderNameAttribute">
+            <summary>
+            Provides an attribute to describe a CSV column's header text.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Attributes.HeaderNameAttribute.#ctor(System.String)">
+            <summary>
+            Initializes an new instance of the <see cref="T:Adaptive.Intelligence.Csv.Attributes.HeaderNameAttribute"/> class.
+            </summary>
+            <param name="headerText">
+            A string containing the column's header text, if present.
+            </param>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.Attributes.HeaderNameAttribute.HeaderName">
+            <summary>
+            Gets or sets the text of the header for the CSV column.
+            </summary>
+            <value>
+            A string containing the text of the header for the CSV column.
+            </value>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Attributes.IndexAttribute">
+            <summary>
+            Provides an attribute to the ordinal index of a column in a CSV file.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Attributes.IndexAttribute.#ctor(System.Int32)">
+            <summary>
+            Initializes an new instance of the <see cref="T:Adaptive.Intelligence.Csv.Attributes.IndexAttribute"/> class.
+            </summary>
+            <param name="index">
+            A integer specifying the ordinal index of the column in the CSV file.
+            </param>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.Attributes.IndexAttribute.Index">
+            <summary>
+            Gets or sets the ordinal index of the decorated column in the CSV file.
+            </summary>
+            <value>
+            An integer specifying the ordinal index of the column.
+            </value>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.CsvFile">
+            <summary>
+            Represents and manages a CSV file.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvFile.DefaultMaxCellSize">
+            <summary>
+            The default maximum cell size in bytes.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvFile._maxCellSize">
+            <summary>
+            The maximum amount of memory to allocated for the data in a CSV cell.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvFile._fileName">
+            <summary>
+            The file name.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvFile._hasHeader">
+            <summary>
+            The has header flag.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvFile._headerNames">
+            <summary>
+            The header names list.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvFile._dataRows">
+            <summary>
+            The list of rows in the CSV file.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.#ctor(System.String,System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.CsvFile"/> class.
+            </summary>
+            <param name="fileName">
+            A string containing the fully-qualified path and name of the file.
+            </param>
+            <param name="hasHeader">
+            An optional parameter indicating whether the CSV file has a header row.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.Dispose(System.Boolean)">
+            <summary>
+            Releases unmanaged and - optionally - managed resources.
+            </summary>
+            <param name="disposing"><b>true</b> to release both managed and unmanaged resources;
+            <b>false</b> to release only unmanaged resources.</param>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.CsvFile.ColumnCount">
+            <summary>
+            Gets the number of columns defined in the CSV file.
+            </summary>
+            <value>
+            An integer specifying the number of columns, or -1 if the data is not loaded.
+            </value>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.CsvFile.FileName">
+            <summary>
+            Gets or sets the fully-qualified path and name of the CSV file.
+            </summary>
+            <value>
+            A string containing the path and file name.
+            </value>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.CsvFile.Length">
+            <summary>
+            Gets the length or size of the file as specified in <see cref="P:Adaptive.Intelligence.Csv.CsvFile.FileName"/>.
+            </summary>
+            <value>
+            A <see cref="T:System.Int64"/> indicating the length of the file, or -1 if the file does not exist or 
+            cannot be accessed.
+            </value>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.CsvFile.MaximumCellSize">
+            <summary>
+            Gets or sets the maximum size of a data cell in the CSV file, in bytes.
+            </summary>
+            <value>
+            An integer indicating the maximum size of a data cell, in bytes.
+            </value>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.CsvFile.RowCount">
+            <summary>
+            Gets the number of rows in the CSV file, when loaded into memory.
+            </summary>
+            <value>
+            An integer specifying the row count, or -1 if the data is not loaded.
+            </value>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.Close">
+            <summary>
+            Closes any open streams and unloads any data content that was loaded.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.Compress">
+            <summary>
+            Compresses the content of the currently referenced CSV file to the specified compressed file name.
+            </summary>
+            <remarks>
+            This method will read the original file from disk and compress it using the GZIP format.
+            The name of the new file will be the same as the original with ".zip" appended to it.
+            </remarks>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.CompressAsync">
+            <summary>
+            Compresses the content of the currently referenced CSV file to the specified compressed file name.
+            </summary>
+            <remarks>
+            This method will read the original file from disk and compress it using the GZIP format.
+            The name of the new file will be the same as the original with ".zip" appended to it.
+            </remarks>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.Compress(System.String)">
+            <summary>
+            Compresses the content of the currently referenced CSV file to the specified compressed file name.
+            </summary>
+            <remarks>
+            This method will read the original file from disk and compress it using the GZIP format.
+            </remarks>
+            <param name="compressedFileName">
+            A string containing the name of the compressed file to create.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.CompressAsync(System.String)">
+            <summary>
+            Compresses the content of the currently referenced CSV file to the specified compressed file name.
+            </summary>
+            <remarks>
+            This method will read the original file from disk and compress it using the GZIP format.
+            </remarks>
+            <param name="compressedFileName">
+            A string containing the name of the compressed file to create.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.System#IComparable#CompareTo(System.Object)">
+            <summary>
+            Compares the current instance with another object of the same type and returns an integer that indicates 
+            whether the current instance precedes, follows, or occurs in the same position in the sort order as the other object.
+            </summary>
+            <param name="fileToCompareTo">
+            An object to compare with this instance.
+            </param>
+            <returns>
+            A value that indicates the relative order of the objects being compared. 
+            The return value has these meanings:
+                Less than zero: This instance precedes <paramref name="fileToCompareTo" /> in the sort order.
+                Zero: The files are identical.
+                Greater than zero: This instance follows <paramref name="fileToCompareTo" /> in the sort order.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.CompareTo(Adaptive.Intelligence.Csv.CsvFile)">
+            <summary>
+            Compares the current instance with another CSV file and returns an integer that indicates 
+            whether the current instance precedes, follows, or occurs in the same position in the sort order as the other object.
+            </summary>
+            <param name="fileToCompareTo">
+            A <see cref="T:Adaptive.Intelligence.Csv.CsvFile"/> instance to compare with this instance.
+            </param>
+            <remarks>
+            This method will compare the two files' data content, event if not loaded into memory.
+            </remarks>
+            <returns>
+            A value that indicates the relative order of the objects being compared. 
+            The return value has these meanings:
+                Less than zero: This instance precedes <paramref name="fileToCompareTo" /> in the sort order.
+                Zero: The files are identical.
+                Greater than zero: This instance follows <paramref name="fileToCompareTo" /> in the sort order.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.Decompress(System.String,System.String)">
+            <summary>
+            Decompresses the content of the specified source file into an expanded CSV File.
+            </summary>
+            <remarks>
+            This method expects the compression algorithm to use the GZIP standard.  (For use with
+            the <see cref="T:System.IO.Compression.GZipStream"/> class.)
+            </remarks>
+            <param name="sourceFileName">
+            A string containing the fully-qualified path and name of the source file.
+            </param>
+            <param name="destinationFileName">
+            A string containing the fully-qualified path and name of the destination file.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.DecompressAsync(System.String,System.String)">
+            <summary>
+            Decompresses the content of the specified source file into an expanded CSV File.
+            </summary>
+            <remarks>
+            This method expects the compression algorithm to use the GZIP standard.  (For use with
+            the <see cref="T:System.IO.Compression.GZipStream"/> class.)
+            </remarks>
+            <param name="sourceFileName">
+            A string containing the fully-qualified path and name of the source file.
+            </param>
+            <param name="destinationFileName">
+            A string containing the fully-qualified path and name of the destination file.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.LoadContent(System.String,System.Boolean)">
+            <summary>
+            Loads the content of the specified CSV file into memory.
+            </summary>
+            <param name="fileName">
+            A string containing hte fully-qualified path and name of the file to be read.
+            </param>
+            <param name="hasHeader">
+            <b>true</b> if the first row of the CSV file contains header names.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.LoadContentAsync(System.String,System.Boolean)">
+            <summary>
+            Loads the content of the specified CSV file into memory.
+            </summary>
+            <param name="fileName">
+            A string containing hte fully-qualified path and name of the file to be read.
+            </param>
+            <param name="hasHeader">
+            <b>true</b> if the first row of the CSV file contains header names.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.SaveAs(System.String)">
+            <summary>
+            Saves the currently loaded content to a new file.
+            </summary>
+            <param name="newFileName">
+            A string containing the fully-qualified path and name of the file.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.ValidateColumnCounts">
+            <summary>
+            Validates that every row of the CSv data as the same number of columns as the header or first row.
+            </summary>
+            <returns>
+            A <see cref="T:System.Collections.Generic.List`1"/> of integers indicating which row index does not match the expected column count.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.ValidateColumnCounts(System.Int32)">
+            <summary>
+            Validates that every row of the CSv data as the same number of columns as the header or first row.
+            </summary>
+            <param name="expectedCount">
+            An integer specifying the expected number of columns.
+            </param>
+            <returns>
+            A <see cref="T:System.Collections.Generic.List`1"/> of integers indicating which row index does not match the expected column count.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvFile.GenerateCompressedName">
+            <summary>
+            Generates the name of the compressed file to create.
+            </summary>
+            <returns></returns>
+            <exception cref="T:System.InvalidOperationException">There is no file to compress.</exception>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.CsvReader">
+            <summary>
+            Provides methods and functions for reading CSV (comma-separated values) data.
+            </summary>
+            <seealso cref="T:Adaptive.Intelligence.Shared.DisposableObjectBase" />
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvReader.DefaultMemorySize">
+            <summary>
+            The default memory size for each cell of data.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvReader._stream">
+            <summary>
+            The stream to be read from.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvReader._reader">
+            <summary>
+            The text reader instance.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvReader._hasHeader">
+            <summary>
+            The header flag.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvReader._delimiter">
+            <summary>
+            The CSV delimiter to use.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvReader._columns">
+            <summary>
+            The list of column metadata.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvReader._parser">
+            <summary>
+            The parser instance.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvReader._cellMemorySize">
+            <summary>
+            The maximum size of the data in a cell.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.#ctor(System.IO.Stream,System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.CsvReader"/> class.
+            </summary>
+            <param name="sourceStream">
+            The reference to the source <see cref="T:System.IO.Stream"/> to read data from.
+            </param>
+            <param name="hasHeader">
+            An optional parameter indicating whether the first row of the CSV file contains header names.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.#ctor(System.IO.Stream,System.Int32,System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.CsvReader"/> class.
+            </summary>
+            <param name="sourceStream">
+            The reference to the source <see cref="T:System.IO.Stream"/> to read data from.
+            </param>
+            <param name="cellMemorySize">
+            An integer specifying the maximum size of a cell of data.
+            </param>
+            <param name="hasHeader">
+            An optional parameter indicating whether the first row of the CSV file contains header names.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.Dispose(System.Boolean)">
+            <summary>
+            Releases unmanaged and - optionally - managed resources.
+            </summary>
+            <param name="disposing"><b>true</b> to release both managed and unmanaged resources;
+            <b>false</b> to release only unmanaged resources.</param>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.CsvReader.Delimiter">
+            <summary>
+            Gets or sets the delimiter to use when separating cells of data.
+            </summary>
+            <value>
+            A <see cref="T:System.Char"/> to use as the delimiter.  Usually a comma.
+            </value>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.CsvReader.Position">
+            <summary>
+            Gets the current position in the underlying stream.
+            </summary>
+            <value>
+            A <see cref="T:System.Int64"/> specifying the current postion.
+            </value>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.Close">
+            <summary>
+            Closes and disposes of the underlying streams and reader instances.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.CreateParser">
+            <summary>
+            Creates the CSV parser instance.
+            </summary>
+            <remarks>
+            Override this method to substitue a DI-based implmentation of <see cref="T:Adaptive.Intelligence.Csv.Parser.ICsvParser"/>.
+            </remarks>
+            <returns>
+            An <see cref="T:Adaptive.Intelligence.Csv.Parser.ICsvParser"/> instance.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.ReadAndParseCsvLine(System.IO.StreamReader,Adaptive.Intelligence.Csv.Parser.ICsvParser)">
+            <summary>
+            Reads the next line of text from the underlying stream, and attempts to parse the content.
+            </summary>
+            <remarks>
+            Override this method to utilize a custom algorithm for reading and parsing the content.
+            </remarks>
+            <param name="reader">
+            The reference to the <see cref="T:System.IO.StreamReader"/> used to read the text.
+            </param>
+            <param name="parser">
+            The refernece to the <see cref="T:Adaptive.Intelligence.Csv.Parser.CsvParser"/> instance to use.
+            </param>
+            <returns>
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.String"/> containing the parsed cell values.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.ReadAndParseCsvLineAsync(System.IO.StreamReader,Adaptive.Intelligence.Csv.Parser.ICsvParser)">
+            <summary>
+            Reads the next line of text from the underlying stream, and attempts to parse the content.
+            </summary>
+            <remarks>
+            Override this method to utilize a custom algorithm for reading and parsing the content.
+            </remarks>
+            <param name="reader">
+            The reference to the <see cref="T:System.IO.StreamReader"/> used to read the text.
+            </param>
+            <param name="parser">
+            The refernece to the <see cref="T:Adaptive.Intelligence.Csv.Parser.CsvParser"/> instance to use.
+            </param>
+            <returns>
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.String"/> containing the parsed cell values.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.ReadHeader">
+            <summary>
+            Reads first line of text as a list of column header names.
+            </summary>
+            <returns>
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.String"/> instances, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.ReadHeaderAsync">
+            <summary>
+            Reads first line of text as a list of column header names.
+            </summary>
+            <returns>
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.String"/> instances, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.ReadRawDataRows(System.Boolean)">
+            <summary>
+            Reads the data rows from the underlying CSV file.
+            </summary>
+            <param name="hasHeader">
+            <b>true</b> if the first line in the file is a list of column headers; otherwise, <b>false</b>.
+            </param>
+            <returns>
+            A <see cref="T:System.Collections.Generic.List`1"/> containing a <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.String"/> for each data row.
+            </returns>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.NullStreamException">
+            Thrown if the underlying <see cref="T:System.IO.Stream"/> instance is <b>null</b>.
+            </exception>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.CantReadStreamException">
+            Thrown if the underlying <see cref="T:System.IO.Stream"/> cannot be read from.
+            </exception>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.ReadRawDataRowsAsync(System.Boolean)">
+            <summary>
+            Reads the data rows from the underlying CSV file.
+            </summary>
+            <param name="hasHeader">
+            <b>true</b> if the first line in the file is a list of column headers; otherwise, <b>false</b>.
+            </param>
+            <returns>
+            A <see cref="T:System.Collections.Generic.List`1"/> containing a <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.String"/> for each data row.
+            </returns>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.NullStreamException">
+            Thrown if the underlying <see cref="T:System.IO.Stream"/> instance is <b>null</b>.
+            </exception>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.CantReadStreamException">
+            Thrown if the underlying <see cref="T:System.IO.Stream"/> cannot be read from.
+            </exception>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.ReadDataRows``1(System.Boolean)">
+            <summary>
+            Reads the data rows from the underlying CSV file into the specified object types.
+            </summary>
+            <param name="hasHeader">
+            <b>true</b> if the first line in the file is a list of column headers; otherwise, <b>false</b>.
+            </param>
+            <returns>
+            A <see cref="T:System.Collections.Generic.List`1"/> containing the objects for each data row.
+            </returns>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.NullStreamException">
+            Thrown if the underlying <see cref="T:System.IO.Stream"/> instance is <b>null</b>.
+            </exception>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.CantReadStreamException">
+            Thrown if the underlying <see cref="T:System.IO.Stream"/> cannot be read from.
+            </exception>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.ReadAndParseHeader">
+            <summary>
+            Attempts to read and parse the first line of text to extract the column header names.
+            </summary>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.ReadHeaderException">
+            Thrown if an unexpected error occurs when reading and parsing the content.
+            </exception>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.ReadAndParseHeaderAsync">
+            <summary>
+            Attempts to read and parse the first line of text to extract the column header names.
+            </summary>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.ReadHeaderException">
+            Thrown if an unexpected error occurs when reading and parsing the content.
+            </exception>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.CreateColumnProfiles(System.String[])">
+            <summary>
+            Extracts the metadata for the columns.
+            </summary>
+            <param name="headerNames">
+            An array of strings containing the column header names.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.CreateReader">
+            <summary>
+            Creates the text reader instance used to read the data content.
+            </summary>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.CreateReaderFailedException">
+            Thrown if the attempt to create the reader instance fails.
+            </exception>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.InnerReadCsvContent(System.Boolean)">
+            <summary>
+            Reads the content from the underlying stream instance.
+            </summary>
+            <param name="hasHeader">
+            <b>true</b> if the CSV content contains header rows; otherwise, <b>false</b>.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.InnerReadCsvContentAsync(System.Boolean)">
+            <summary>
+            Reads the content from the underlying stream instance.
+            </summary>
+            <param name="hasHeader">
+            <b>true</b> if the CSV content contains header rows; otherwise, <b>false</b>.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.ProcessLineToObject``1(System.Collections.Generic.List{Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo},System.Collections.Generic.List{System.String})">
+            <summary>
+            Translates the line of CSV elements to the appropriate properties of the specified data type.
+            </summary>
+            <typeparam name="T">
+            The data type of the object to create and populate.
+            </typeparam>
+            <param name="orderedColumns">
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo"/> containing the ordered column metadata.
+            </param>
+            <param name="lineData">
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.String"/> containing the CSV cell values.
+            </param>
+            <returns>
+            An instance of <typeparamref name="T"/> if successful; otherwise, returns <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.SafeReadLine">
+            <summary>
+            Safely reads a line of text from the source stream.
+            </summary>
+            <returns>
+            The line of text that was read, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvReader.SafeReadLineAsync">
+            <summary>
+            Safely reads a line of text from the source stream.
+            </summary>
+            <returns>
+            The line of text that was read, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.CsvTypeConverter">
+            <summary>
+            Provides static methods and functions for converting data types when reading from or writing to CSV files.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.Convert``1(System.String)">
+            <summary>
+            Converts the specified source string to the specified data type.
+            </summary>
+            <typeparam name="T">
+            The data type to convert the value to.
+            </typeparam>
+            <param name="sourceData">
+            A string containing the source data to be converted.
+            </param>
+            <returns>
+            A value of <typeparamref name="T"/> if the conversion is sucessful; or <b>null</b> of the parameter is 
+            <b>null</b> or the conversion fails.
+            </returns>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.InvalidDataTypeException">
+            Thrown when <typeparamref name="T"/> is an invalid or unrecognized data type.
+            </exception>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.ConvertType(System.String,System.Reflection.PropertyInfo)">
+            <summary>
+            Converts the specified source string to the data type of the specified property.
+            </summary>
+            <param name="property">
+            A <see cref="T:System.Reflection.PropertyInfo"/> containing the data type of the property a value is being converted to.
+            </param>
+            <param name="sourceData">
+            A string containing the source data to be converted.
+            </param>
+            <returns>
+            A boxed <see cref="T:System.Object"/> if the conversion is sucessful; or <b>null</b> of the parameter is 
+            <b>null</b> or the conversion fails.
+            </returns>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.InvalidDataTypeException">
+            Thrown when the property data type is an invalid or unrecognized data type.
+            </exception>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.ToByte(System.String)">
+            <summary>
+            Converts the original value to a byte value.
+            </summary>
+            <param name="sourceData">
+            A string containing the source data read from the CSV cell.
+            </param>
+            <returns>
+            A byte value representing the original data, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.ToBoolean(System.String)">
+            <summary>
+            Converts the original value to a boolean value.
+            </summary>
+            <param name="sourceData">
+            A string containing the source data read from the CSV cell.
+            </param>
+            <returns>
+            A boolean value representing the original data, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.ToChar(System.String)">
+            <summary>
+            Converts the original value to a character value.
+            </summary>
+            <param name="sourceData">
+            A string containing the source data read from the CSV cell.
+            </param>
+            <returns>
+            A character value representing the original data, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.ToDateTime(System.String)">
+            <summary>
+            Converts the original value to a date/time value.
+            </summary>
+            <param name="sourceData">
+            A string containing the source data read from the CSV cell.
+            </param>
+            <returns>
+            A <see cref="T:System.DateTime"/> value representing the original data, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.ToDecimal(System.String)">
+            <summary>
+            Converts the original value to a Decimal value.
+            </summary>
+            <param name="sourceData">
+            A string containing the source data read from the CSV cell.
+            </param>
+            <returns>
+            A <see cref="T:System.Decimal"/> value representing the original data, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.ToDouble(System.String)">
+            <summary>
+            Converts the original value to a double-precision floating point value.
+            </summary>
+            <param name="sourceData">
+            A string containing the source data read from the CSV cell.
+            </param>
+            <returns>
+            A <see cref="T:System.Double"/> value representing the original data, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.ToInt16(System.String)">
+            <summary>
+            Converts the original value to a short integer value.
+            </summary>
+            <param name="sourceData">
+            A string containing the source data read from the CSV cell.
+            </param>
+            <returns>
+            A <see cref="T:System.Int16"/> value representing the original data, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.ToInt32(System.String)">
+            <summary>
+            Converts the original value to an integer value.
+            </summary>
+            <param name="sourceData">
+            A string containing the source data read from the CSV cell.
+            </param>
+            <returns>
+            A <see cref="T:System.Int32"/> value representing the original data, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.ToInt64(System.String)">
+            <summary>
+            Converts the original value to a long integer value.
+            </summary>
+            <param name="sourceData">
+            A string containing the source data read from the CSV cell.
+            </param>
+            <returns>
+            A <see cref="T:System.Int64"/> value representing the original data, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.ToUInt16(System.String)">
+            <summary>
+            Converts the original value to an unsigned short integer value.
+            </summary>
+            <param name="sourceData">
+            A string containing the source data read from the CSV cell.
+            </param>
+            <returns>
+            A <see cref="T:System.UInt16"/> value representing the original data, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.ToUInt32(System.String)">
+            <summary>
+            Converts the original value to an unsigned integer value.
+            </summary>
+            <param name="sourceData">
+            A string containing the source data read from the CSV cell.
+            </param>
+            <returns>
+            A <see cref="T:System.UInt32"/> value representing the original data, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.ToUInt64(System.String)">
+            <summary>
+            Converts the original value to an unsigned long integer value.
+            </summary>
+            <param name="sourceData">
+            A string containing the source data read from the CSV cell.
+            </param>
+            <returns>
+            A <see cref="T:System.UInt64"/> value representing the original data, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.ToSByte(System.String)">
+            <summary>
+            Converts the original value to a signed byte value.
+            </summary>
+            <param name="sourceData">
+            A string containing the source data read from the CSV cell.
+            </param>
+            <returns>
+            A signed byte value representing the original data, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.ToSingle(System.String)">
+            <summary>
+            Converts the original value to a single-precision floating point value.
+            </summary>
+            <param name="sourceData">
+            A string containing the source data read from the CSV cell.
+            </param>
+            <returns>
+            A <see cref="T:System.Single"/> value representing the original data, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvTypeConverter.ToString(System.String)">
+            <summary>
+            Converts the original value to a string.
+            </summary>
+            <param name="sourceData">
+            A string containing the source data read from the CSV cell.
+            </param>
+            <returns>
+            A string representing the original data, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.CsvWriter">
+            <summary>
+            PErforms the task of writing CSV content.
+            </summary>
+            <seealso cref="T:Adaptive.Intelligence.Shared.DisposableObjectBase" />
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvWriter._stream">
+            <summary>
+            The stream to be read from.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvWriter._writer">
+            <summary>
+            The text writer instance.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvWriter._hasHeader">
+            <summary>
+            The header flag.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvWriter._delimiter">
+            <summary>
+            The CSV delimiter to use.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvWriter._columns">
+            <summary>
+            The list of column metadata.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.CsvWriter._cachedBuilder">
+            <summary>
+            The cached builder instance.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvWriter.#ctor(System.IO.Stream)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.CsvWriter"/> class.
+            </summary>
+            <param name="destinationStream">
+            The reference to the destination <see cref="T:System.IO.Stream"/> to write data to.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvWriter.Dispose(System.Boolean)">
+            <summary>
+            Releases unmanaged and - optionally - managed resources.
+            </summary>
+            <param name="disposing"><b>true</b> to release both managed and unmanaged resources;
+            <b>false</b> to release only unmanaged resources.</param>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.CsvWriter.Delimiter">
+            <summary>
+            Gets or sets the delimiter to use when separating cells of data.
+            </summary>
+            <value>
+            A <see cref="T:System.Char"/> to use as the delimiter.  Usually a comma.
+            </value>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.CsvWriter.Position">
+            <summary>
+            Gets the current position in the underlying stream.
+            </summary>
+            <value>
+            A <see cref="T:System.Int64"/> specifying the current postion.
+            </value>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvWriter.Close">
+            <summary>
+            Closes and disposes of the underlying streams and reader instances.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvWriter.WriteCsvLine(System.IO.StreamWriter,System.Collections.Generic.List{System.String})">
+            <summary>
+            Writes the next line of text to the underlying stream.
+            </summary>
+            <remarks>
+            Override this method to utilize a custom algorithm for writing the content.
+            </remarks>
+            <param name="writer">
+            The reference to the <see cref="T:System.IO.StreamWriter"/> used to write the text.
+            </param>
+            <param name="lineData">
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.String"/> containing the data elements to be writen.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvWriter.WriteHeader(System.Collections.Generic.List{System.String})">
+            <summary>
+            Writes first line of text as a list of column header names.
+            </summary>
+            <param name="headerNames">
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.String"/> instances, or <b>null</b>.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvWriter.WriteDataRow(System.Collections.Generic.List{System.String})">
+            <summary>
+            Writes the individual data row to to the underlying stream.
+            </summary>
+            <param name="contentToWrite">
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.String"/> values containing the content to write.
+            </param>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.NullStreamException">
+            Thrown if the underlying <see cref="T:System.IO.Stream"/> is <b>null</b>.
+            </exception>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.CantWriteStreamException">
+            Thrown if the underlying <see cref="T:System.IO.StreamWriter"/> is <b>null</b> or can't be written to.
+            </exception>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvWriter.WriteRawDataRows(System.Collections.Generic.List{System.Collections.Generic.List{System.String}},System.Boolean)">
+            <summary>
+            Writes the data rows to the underlying CSV file.
+            </summary>
+            <param name="dataRows">
+            A <see cref="T:System.Collections.Generic.List`1"/> containing a <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.String"/> for each data row.
+            </param>
+            <param name="hasHeader">
+            <b>true</b> if the first line in the file is a list of column headers; otherwise, <b>false</b>.
+            </param>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.NullStreamException">
+            Thrown if the underlying <see cref="T:System.IO.Stream"/> instance is <b>null</b>.
+            </exception>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.CantWriteStreamException">
+            Thrown if the underlying <see cref="T:System.IO.Stream"/> cannot be written to.
+            </exception>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvWriter.WriteDataRows``1(System.Collections.Generic.List{``0},System.Boolean)">
+            <summary>
+            Reads the data rows from the underlying CSV file into the specified object types.
+            </summary>
+            <param name="instances">
+            A <see cref="T:System.Collections.Generic.List`1"/> containing the objects for each data row.
+            </param>
+            <param name="hasHeader">
+            <b>true</b> if the first line in the file is a list of column headers; otherwise, <b>false</b>.
+            </param>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.NullStreamException">
+            Thrown if the underlying <see cref="T:System.IO.Stream"/> instance is <b>null</b>.
+            </exception>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.CantWriteStreamException">
+            Thrown if the underlying <see cref="T:System.IO.Stream"/> cannot be read from.
+            </exception>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvWriter.CreateColumnProfiles(System.Collections.Generic.List{System.Reflection.PropertyInfo})">
+            <summary>
+            Extracts the metadata for the columns.
+            </summary>
+            <param name="propertyList">
+            An <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.Reflection.PropertyInfo"/> instances describing the columns in the 
+            CSV file.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvWriter.ConcatenateCsvValues(System.Collections.Generic.List{System.String})">
+            <summary>
+            Concatenates the values in the provided list into a single string seperated by the specified
+            delimiter.
+            </summary>
+            <remarks>
+            This method will enclose any data elements that are non-standard, such as those that contain the delimiter
+            or quote characters with a set of double-quote characters.
+            </remarks>
+            <param name="dataElements">
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.String"/> containing the data elements to combine.
+            </param>
+            <returns></returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvWriter.CreateColumnProfiles(System.String[])">
+            <summary>
+            Extracts the metadata for the columns.
+            </summary>
+            <param name="headerNames">
+            An array of strings containing the column header names.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvWriter.CreateWriter">
+            <summary>
+            Creates the text writer instance used to writer the data content.
+            </summary>
+            <exception cref="T:Adaptive.Intelligence.Csv.Exceptions.CreateWriterFailedException">
+            Thrown if the attempt to create the writer instance fails.
+            </exception>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvWriter.CreateCachedBuilder(System.Int32)">
+            <summary>
+            Creates or references the cached builder instance.
+            </summary>
+            <param name="itemsCount">
+            AN integer specifying the number of columns / items in the CSV data.
+            </param>
+            <returns>
+            The refernece to the <see cref="T:Adaptive.Intelligence.Unsafe.FastStringBuilder"/> instance to use.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvWriter.GetHeaderNamesList(System.Collections.Generic.List{Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo})">
+            <summary>
+            Gets the list of column header names in order.
+            </summary>
+            <param name="orderedList">
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo"/> instances containing the column data.
+            </param>
+            <returns>
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.String"/> instances containing the header names.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.CsvWriter.ParseObject``1(``0)">
+            <summary>
+            Parses the provided object instance into a list of string values.
+            </summary>
+            <typeparam name="T">
+            The data type of the object to be parsed into CSV values.
+            </typeparam>
+            <param name="objectInstance">
+            The object instance of <typeparamref name="T"/> to be written.
+            </param>
+            <returns>
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.String"/> values, or <b>null</b>.
+            </returns>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Exceptions.CantReadStreamException">
+            <summary>
+            Represents an exception that occurs because the <see cref="T:System.IO.Stream"/> cannot be read from.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.CantReadStreamException.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.CantReadStreamException"/> class.
+            </summary>
+            <remarks>
+            This is the default constructor.
+            </remarks>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.CantReadStreamException.#ctor(System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.CantReadStreamException"/> class.
+            </summary>
+            <param name="innerException">
+            The <see cref="T:System.Exception"/> to be stored as the inner exception.
+            </param>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Exceptions.CantWriteStreamException">
+            <summary>
+            Represents an exception that occurs because the <see cref="T:System.IO.Stream"/> cannot be written to.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.CantWriteStreamException.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.CantWriteStreamException"/> class.
+            </summary>
+            <remarks>
+            This is the default constructor.
+            </remarks>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.CantWriteStreamException.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.CantWriteStreamException"/> class.
+            </summary>
+            <param name="fileName">
+            A string containing the name of the file, if provided.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.CantWriteStreamException.#ctor(System.String,System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.CantWriteStreamException"/> class.
+            </summary>
+            <param name="fileName">
+            A string containing the name of the file, if provided.
+            </param>
+            <param name="innerException">
+            The <see cref="T:System.Exception"/> to be stored as the inner exception.
+            </param>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.Exceptions.CantWriteStreamException.FileName">
+            <summary>
+            Gets the name of the file, if provided.
+            </summary>
+            <value>
+            A string containing the name of the file, or <b>null</b>.
+            </value>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Exceptions.CreateReaderFailedException">
+            <summary>
+            Represents an exception that occurs because a reader for the supplied <see cref="T:System.IO.Stream"/> instance 
+            could not be created.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.CreateReaderFailedException.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.CreateReaderFailedException"/> class.
+            </summary>
+            <remarks>
+            This is the default constructor.
+            </remarks>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.CreateReaderFailedException.#ctor(System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.CreateReaderFailedException"/> class.
+            </summary>
+            <param name="innerException">
+            The <see cref="T:System.Exception"/> to be stored as the inner exception.
+            </param>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Exceptions.CreateWriterFailedException">
+            <summary>
+            Represents an exception that occurs because a writer for the supplied <see cref="T:System.IO.Stream"/> instance 
+            could not be created.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.CreateWriterFailedException.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.CreateWriterFailedException"/> class.
+            </summary>
+            <remarks>
+            This is the default constructor.
+            </remarks>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.CreateWriterFailedException.#ctor(System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.CreateWriterFailedException"/> class.
+            </summary>
+            <param name="innerException">
+            The <see cref="T:System.Exception"/> to be stored as the inner exception.
+            </param>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Exceptions.CsvException">
+            <summary>
+            Provides the base definition for CSV-related exceptions.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.CsvException.#ctor">
+            <summary>
+            Creates a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.CsvException"/> class.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.CsvException.#ctor(System.String)">
+            <summary>
+            Creates a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.CsvException"/> class.
+            </summary>
+            <param name="message">
+            A string containing the message for the exception.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.CsvException.#ctor(System.Exception)">
+            <summary>
+            Creates a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.CsvException"/> class.
+            </summary>
+            <param name="innerException">
+            The <see cref="T:System.Exception"/> to be wrapped as the inner exception.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.CsvException.#ctor(System.String,System.Exception)">
+            <summary>
+            Creates a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.CsvException"/> class.
+            </summary>
+            <param name="message">
+            A string containing the message for the exception.
+            </param>
+            <param name="innerException">
+            The <see cref="T:System.Exception"/> to be wrapped as the inner exception.
+            </param>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Exceptions.InvalidCsvDataException">
+            <summary>
+            Represents an exception that occurs when the data in a CSV file could not be parsed and/or the
+            parsing process caused an error.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.InvalidCsvDataException.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.InvalidCsvDataException"/> class.
+            </summary>
+            <remarks>
+            This is the default constructor.
+            </remarks>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.InvalidCsvDataException.#ctor(System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.InvalidCsvDataException"/> class.
+            </summary>
+            <param name="innerException">
+            The <see cref="T:System.Exception"/> to be stored as the inner exception.
+            </param>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Exceptions.InvalidDataTypeException">
+            <summary>
+            Represents an exception when an invalid .NET data type is specified.
+            </summary>
+            <seealso cref="T:System.Exception" />
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.InvalidDataTypeException.#ctor(System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.NullStreamException"/> class.
+            </summary>
+            <remarks>
+            This is the default constructor.
+            </remarks>
+            <param name="conversionError">
+            An optional parameter indicating whether the exception was a result of a data conversion operation.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.InvalidDataTypeException.#ctor(System.Type,System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.InvalidDataTypeException"/> class.
+            </summary>
+            <param name="specifiedType">
+            The specified <see cref="T:System.Type"/> that caused the exception.
+            </param>
+            <param name="conversionError">
+            An optional parameter indicating whether the exception was a result of a data conversion operation.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.InvalidDataTypeException.#ctor(System.Exception,System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.NullStreamException"/> class.
+            </summary>
+            <param name="innerException">
+            The <see cref="T:System.Exception"/> to be stored as the inner exception.
+            </param>
+            <param name="conversionError">
+            An optional parameter indicating whether the exception was a result of a data conversion operation.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.InvalidDataTypeException.#ctor(System.String,System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.NullStreamException"/> class.
+            </summary>
+            <param name="message">
+            A string containing the message for the exception.
+            </param>
+            <param name="innerException">
+            The <see cref="T:System.Exception"/> to be stored as the inner exception.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.InvalidDataTypeException.#ctor(System.String,System.Type,System.Exception,System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.NullStreamException"/> class.
+            </summary>
+            <param name="message">
+            A string containing the message for the exception.
+            </param>
+            <param name="dataType">
+            The <see cref="T:System.Type"/> that was specified that caused the exception.
+            </param>
+            <param name="innerException">
+            The <see cref="T:System.Exception"/> to be stored as the inner exception.
+            </param>
+            <param name="conversionError">
+            An optional parameter indicating whether the exception was a result of a data conversion operation.
+            </param>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.Exceptions.InvalidDataTypeException.ConversionError">
+            <summary>
+            Gets or sets a value indicating whether the exception was a result of a data conversion operation
+            </summary>
+            <value>
+              <c>true</c> if the exception was thrown during a conversion operation; otherwise, <c>false</c>.
+            </value>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.Exceptions.InvalidDataTypeException.DataType">
+            <summary>
+            Gets the data type that caused the exception.
+            </summary>
+            <value>
+            A <see cref="T:System.Type"/> instance, or <b>null</b>.
+            </value>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.InvalidDataTypeException.ToString">
+            <summary>
+            Returns a string that represents the exception.
+            </summary>
+            <returns>
+            A <see cref="T:System.String" /> that represents this instance.
+            </returns>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Exceptions.InvalidLineReadException">
+            <summary>
+            Represents an exception that occurs because a failure occurred when reading a line from a CSV file.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.InvalidLineReadException.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.InvalidLineReadException"/> class.
+            </summary>
+            <remarks>
+            This is the default constructor.
+            </remarks>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.InvalidLineReadException.#ctor(System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.InvalidLineReadException"/> class.
+            </summary>
+            <param name="innerException">
+            The <see cref="T:System.Exception"/> to be stored as the inner exception.
+            </param>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Exceptions.NullStreamException">
+            <summary>
+            Represents an exception that occurs because a <b>null</b> <see cref="T:System.IO.Stream"/> instance was specified.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.NullStreamException.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.NullStreamException"/> class.
+            </summary>
+            <remarks>
+            This is the default constructor.
+            </remarks>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.NullStreamException.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.NullStreamException"/> class.
+            </summary>
+            <param name="message">
+            A string containing the error description.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.NullStreamException.#ctor(System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.NullStreamException"/> class.
+            </summary>
+            <param name="innerException">
+            The <see cref="T:System.Exception"/> to be stored as the inner exception.
+            </param>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Exceptions.ParserEngineException">
+            <summary>
+            Represents an exception that occurs because an unexpected error occured when parsing CSV content.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.ParserEngineException.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.ParserEngineException"/> class.
+            </summary>
+            <remarks>
+            This is the default constructor.
+            </remarks>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.ParserEngineException.#ctor(System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.ParserEngineException"/> class.
+            </summary>
+            <param name="innerException">
+            The <see cref="T:System.Exception"/> to be stored as the inner exception.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.ParserEngineException.#ctor(System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.ParserEngineException"/> class.
+            </summary>
+            <param name="message">
+            A string containing a description of the error.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.ParserEngineException.#ctor(System.String,System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.ParserEngineException"/> class.
+            </summary>
+            <param name="message">
+            A string containing a description of the error.
+            </param>
+            <param name="innerException">
+            The <see cref="T:System.Exception"/> to be stored as the inner exception.
+            </param>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Exceptions.ReadHeaderException">
+            <summary>
+            Represents an exception that occurs because the header data for a CSV file could
+            not be read successfully.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.ReadHeaderException.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.ReadHeaderException"/> class.
+            </summary>
+            <remarks>
+            This is the default constructor.
+            </remarks>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Exceptions.ReadHeaderException.#ctor(System.Exception)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Exceptions.ReadHeaderException"/> class.
+            </summary>
+            <param name="innerException">
+            The <see cref="T:System.Exception"/> to be stored as the inner exception.
+            </param>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo">
+            <summary>
+            Represents and contains meta data for a CSV column.
+            </summary>
+            <seealso cref="T:Adaptive.Intelligence.Shared.DisposableObjectBase" />
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo"/> class.
+            </summary>
+            <remarks>
+            This is the default constructor.
+            </remarks>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo.#ctor(System.String,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo"/> class.
+            </summary>
+            <param name="columnName">
+            A string containing the name of the column, property, or field the CSV column is mapped to.
+            </param>
+            <param name="index">
+            An integer specifying the ordinal index of the column.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo.#ctor(System.String,System.String,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo"/> class.
+            </summary>
+            <param name="columnName">
+            A string containing the name of the column, property, or field the CSV column is mapped to.
+            </param>
+            <param name="headerText">
+            A string containing the text of the CSV column header, if specified.
+            </param>
+            <param name="index">
+            An optional parameter of integer specifying the ordinal index of the column.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo.Dispose(System.Boolean)">
+            <summary>
+            Releases unmanaged and - optionally - managed resources.
+            </summary>
+            <param name="disposing"><b>true</b> to release both managed and unmanaged resources;
+            <b>false</b> to release only unmanaged resources.</param>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo.ColumnName">
+            <summary>
+            Gets or sets the name of the column for the CSV file.
+            </summary>
+            <remarks>
+            This text may be used if <see cref="P:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo.HeaderText"/> is null or empty.  This is often used to correspond
+            to a related database column or property name that the CSV column maps to.
+            </remarks>
+            <value>
+            A string containing the name of the column.
+            </value>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo.HeaderText">
+            <summary>
+            Gets or sets the header text for the column for the CSV file.
+            </summary>
+            <remarks>
+            This text is used as the "friendly" column header, if the CSV file has column headers.  If this
+            value is <b>null</b> or empty, the <see cref="P:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo.ColumnName"/> value may be used instread. This
+            value is not related to any other object or used for any kind of mapping.
+            </remarks>
+            <value>
+            A string containing the display / header text for the column.
+            </value>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo.Index">
+            <summary>
+            Gets or sets the index of the column in the CSV file.
+            </summary>
+            <value>
+            An integer with an initial value from an <see cref="T:Adaptive.Intelligence.Csv.Attributes.IndexAttribute"/> decoration, or defaults
+            to <see cref="F:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo.NotIndexed"/>.
+            </value>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo.PropertyData">
+            <summary>
+            Gets or sets the reference to the <see cref="T:System.Reflection.PropertyInfo"/> instance representing the property
+            this CSV column maps to (or is mapped from).
+            </summary>
+            <value>
+            The <see cref="T:System.Reflection.PropertyInfo"/> read from the source data type, if provided; otherwise, <b>null</b>.
+            </value>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo.PropertyMissing">
+            <summary>
+            Gets or sets a value indicating whether the property, field, or column to map to is missing in the
+            source or destination.
+            </summary>
+            <value>
+              <c>true</c> if the property, field, or column is missing; otherwise, <c>false</c>.
+            </value>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Parser.CsvParser">
+            <summary>
+            Provides the mechanism for parsing the content of a CSV file.
+            </summary>
+            <seealso cref="T:Adaptive.Intelligence.Shared.DisposableObjectBase" />
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.Parser.CsvParser.DefaultDelimiter">
+            <summary>
+            The default delimiter character.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.Parser.CsvParser.DoubleQuote">
+            <summary>
+            The double quote character.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.Parser.CsvParser.DefaultMaxColumnSize">
+            <summary>
+            The default value for a maximum column value size.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.Parser.CsvParser._delimiter">
+            <summary>
+            The delimiter used to seperate items.  The default for CSV is the comma.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.Parser.CsvParser._builder">
+            <summary>
+            The string builder to be used for string concatenation operations.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Parser.CsvParser.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Parser.CsvParser"/> class.
+            </summary>
+            <remarks>
+            This is the default constructor.
+            </remarks>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Parser.CsvParser.#ctor(System.Char)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Parser.CsvParser"/> class.
+            </summary>
+            <param name="delimiter">
+            A <see cref="T:System.Char"/> specifying the delimiter used to seperate column values.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Parser.CsvParser.#ctor(System.Char,System.Int32)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Parser.CsvParser"/> class.
+            </summary>
+            <param name="delimiter">
+            A <see cref="T:System.Char"/> specifying the delimiter used to seperate column values.
+            </param>
+            <param name="maxColumnSize">
+            An integer specifying the maximum number of characters in a column value.  This can be tweaked to 
+            optimize the operation(s) by limiting the memory allocated.  Ensure enough memory is specified - 
+            if the value is not large enough some data may be lost.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Parser.CsvParser.Dispose(System.Boolean)">
+            <summary>
+            Releases unmanaged and - optionally - managed resources.
+            </summary>
+            <param name="disposing"><b>true</b> to release both managed and unmanaged resources;
+            <b>false</b> to release only unmanaged resources.</param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Parser.CsvParser.ParseLine(System.String)">
+            <summary>
+            Parses the line of text into the individual data elements.
+            </summary>
+            <param name="originalContent">
+            A string containing the content to be parsed.
+            </param>
+            <returns>
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.String"/> values parsed from the original.
+            </returns>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Parser.ICsvParser">
+            <summary>
+            Provides the signature definition for implementing CSV parsing classes.
+            </summary>
+            <seealso cref="T:System.IDisposable" />
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Parser.ICsvParser.ParseLine(System.String)">
+            <summary>
+            Parses the line of text into the individual data elements.
+            </summary>
+            <param name="originalContent">
+            A string containing the content to be parsed.
+            </param>
+            <returns>
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.String"/> values parsed from the original.
+            </returns>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Reflection.UserTypeCache">
+            <summary>
+            Provides a thread-safe mechanism for caching the reflection metadata for data types.
+            </summary>
+            <remarks>
+            The purpose is to avoid having to call the Reflection methods and functions multiple types
+            for the same data types.
+            </remarks>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.Reflection.UserTypeCache._lock">
+            <summary>
+            The lock for threading synchronization.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.Reflection.UserTypeCache._typeCache">
+            <summary>
+            The type cache container.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Reflection.UserTypeCache.ClearCache">
+            <summary>
+            Clears the content of the cache.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Reflection.UserTypeCache.CreateCacheInstance``1(System.Boolean,System.Reflection.BindingFlags)">
+            <summary>
+            Creates the a cache instance object for the specified data type.
+            </summary>
+            <typeparam name="T">
+            The data type whose properties' metadata are to be cached.
+            </typeparam>
+            <param name="placenNonIndexedFieldsLast">
+            <b>true</b> to place the properties with no <see cref="T:Adaptive.Intelligence.Csv.Attributes.IndexAttribute"/> decorations at the end
+            of the sorted list, otherwise <b>false</b> to place them at the start of the list.
+            </param>
+            <param name="flags">
+            An optional parameter to specify the <see cref="T:System.Reflection.BindingFlags"/> value used to extract the property list.
+            </param>
+            <returns>
+            A <see cref="T:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1"/> containing the sorted property metadata for the data type.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Reflection.UserTypeCache.GetByType``1">
+            <summary>
+            Attempts to find an object in the cache for the specified data type.
+            </summary>
+            <typeparam name="T">
+            The data type of the instance to query for.
+            </typeparam>
+            <returns>
+            The reference to the <see cref="T:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1"/> if found;
+            otherwise, returns <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Reflection.UserTypeCache.GetOrCreate``1(System.Boolean)">
+            <summary>
+            Gets the reference to the cached information instance if present; otherwise, creates a new 
+            instance, adds it to the cache, and returns it.
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="nonIndexedFieldsLast">if set to <c>true</c> [non indexed fields last].</param>
+            <returns>
+            The <see cref="T:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1"/> for the specified data type of <typeparamref name="T"/> 
+            if successful; otherwise, returns <b>null</b>.
+            </returns>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1">
+            <summary>
+            Contains the metadata for a specified user/generic data type in order to speed up
+            Reflection operations.
+            </summary>
+            <typeparam name="T">
+            The original data type whose metadata is being cached.
+            </typeparam>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1._userType">
+            <summary>
+            The data type reference.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1._originalPropertyList">
+            <summary>
+            The original list of property information objects from the original data type.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1._orderedList">
+            <summary>
+            The list of properties in order.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1._indexedProperties">
+            <summary>
+            The list of properties that have <see cref="T:Adaptive.Intelligence.Csv.Attributes.IndexAttribute"/> decorations.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1._nonIndexedProperties">
+            <summary>
+            The list of properties that do not have <see cref="T:Adaptive.Intelligence.Csv.Attributes.IndexAttribute"/> decorations.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1.#ctor(System.Boolean,System.Reflection.BindingFlags)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1"/> class.
+            </summary>
+            <param name="nonIndexedFieldsLast">
+            An optional parameter indicating how to place the non-indexed property list when creating
+            the ordered list of properties.  If <b>true</b>, these properties are apppended to the 
+            end of the list; otherwise, they are pre-pended to the start of the list.
+            </param>
+            <param name="flags">
+            An opertional parameter of <see cref="T:System.Reflection.BindingFlags"/> that determines which properties are 
+            read from the specified data source.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1.Dispose(System.Boolean)">
+            <summary>
+            Releases unmanaged and - optionally - managed resources.
+            </summary>
+            <param name="disposing"><b>true</b> to release both managed and unmanaged resources;
+            <b>false</b> to release only unmanaged resources.</param>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1.IndexedProperties">
+            <summary>
+            Gets the reference to the list of property meta data objects that have been decorated
+            with <see cref="T:Adaptive.Intelligence.Csv.Attributes.IndexAttribute"/>s.
+            </summary>
+            <value>
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.Reflection.PropertyInfo"/> instances, or <b>null</b>.
+            </value>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1.NonIndexedProperties">
+            <summary>
+            Gets the reference to the list of property meta data objects that have been NOT decorated
+            with <see cref="T:Adaptive.Intelligence.Csv.Attributes.IndexAttribute"/>s.
+            </summary>
+            <value>
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.Reflection.PropertyInfo"/> instances, or <b>null</b>.
+            </value>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1.OrderedProperties">
+            <summary>
+            Gets the reference to the list of properties after the sorting operation was performed.
+            </summary>
+            <value>
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.Reflection.PropertyInfo"/> instances sorted by index, or <b>null</b>.
+            The location of non-indexed properties is determined by the value of <see cref="P:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance.NonIndexedFieldsLast"/>.
+            </value>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1.OriginalProperties">
+            <summary>
+            Gets the reference to the original list of property meta data objects read from the provided data type.
+            </summary>
+            <value>
+            A <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.Reflection.PropertyInfo"/> instances, or <b>null</b>.
+            </value>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1.UpdateCsvColumnInfo(System.Collections.Generic.List{Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo})">
+            <summary>
+            Updates the list of <see cref="T:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo"/> instances with the latest information
+            from the sorted list of properties.
+            </summary>
+            <param name="columnsList">
+            The <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:Adaptive.Intelligence.Csv.Metadata.CsvColumnInfo"/> instances to be updated.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1.FindPropertyByName(System.String,System.String)">
+            <summary>
+            Attempts to find the metadata for the property with the specified name or header text
+            from the ordered list.
+            </summary>
+            <param name="columnName">
+            A string containing the name of the column/property to find.
+            </param>
+            <param name="headerText">
+            A string containing the CSV column header, if present.
+            </param>
+            <returns>
+            The <see cref="T:System.Reflection.PropertyInfo"/> instance if found; otherwise, returns <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1.IndexProperties">
+            <summary>
+            Sorts the list of property information objects from the provided data type by 
+            the values of thier <see cref="P:Adaptive.Intelligence.Csv.Attributes.IndexAttribute.Index"/> values, and places the non-indexed
+            fields in the appropriate location, based on the value of <see cref="P:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance.NonIndexedFieldsLast"/>.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1.AddNonIndexedProperties(System.Collections.Generic.List{System.Reflection.PropertyInfo},System.Collections.Generic.List{System.Reflection.PropertyInfo})">
+            <summary>
+            Adds the non indexed properties to the list
+            </summary>
+            <param name="targetList">
+            The <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.Reflection.PropertyInfo"/> to add items to.
+            </param>
+            <param name="sourceList">
+            The source list <see cref="T:System.Collections.Generic.List`1"/> of <see cref="T:System.Reflection.PropertyInfo"/> instances to be copied
+            after being sorted by name.
+            </param>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1.ReadIndexedProperties">
+            <summary>
+            Get the list of indexed properties from the original list.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1.ReadNonIndexedProperties">
+            <summary>
+            Get the list of non-indexed properties from the original list.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1.SortIndexedProperties">
+            <summary>
+            Sorts the indexed properties.
+            </summary>
+            <returns>
+            An <see cref="T:System.Linq.IOrderedEnumerable`1"/> of <see cref="T:System.Reflection.PropertyInfo"/> instances if successful;
+            otherwise, returns <b>null</b>.
+            </returns>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1.ReadOriginalPropertyList">
+            <summary>
+            Reads and caches the list of properties and metadata from the data source.
+            </summary>
+        </member>
+        <member name="T:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance">
+            <summary>
+            Provides a base definition for a user-type cache instance.
+            </summary>
+            <remarks>
+            The purpose of this class is to provide a base definition to each insance of this type can be
+            referenced regardless of the generic type parameter.
+            </remarks>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance._nonIndexedFieldsLast">
+            <summary>
+            A flag indicating whether to add the non-indexed list of properties at the end of the list
+            when ordered, or not.
+            </summary>
+        </member>
+        <member name="F:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance._flags">
+            <summary>
+            The binding flags that are used to query the data type for hte list of properties.
+            </summary>
+        </member>
+        <member name="M:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance.#ctor(System.Boolean,System.Reflection.BindingFlags)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance`1"/> class.
+            </summary>
+            <param name="nonIndexedFieldsLast">
+            An optional parameter indicating how to place the non-indexed property list when creating
+            the ordered list of properties.  If <b>true</b>, these properties are apppended to the 
+            end of the list; otherwise, they are pre-pended to the start of the list.
+            </param>
+            <param name="flags">
+            An opertional parameter of <see cref="T:System.Reflection.BindingFlags"/> that determines which properties are 
+            read from the specified data source.
+            </param>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance.Flags">
+            <summary>
+            Gets or sets the binding flags used to query for the list of properties on the specified data type.
+            </summary>
+            <value>
+            A <see cref="T:System.Reflection.BindingFlags"/> enumerated value.  The default is <see cref="F:System.Reflection.BindingFlags.Public"/> and
+            <see cref="F:System.Reflection.BindingFlags.Instance"/>.
+            
+            </value>
+        </member>
+        <member name="P:Adaptive.Intelligence.Csv.Reflection.UserTypeCacheInstance.NonIndexedFieldsLast">
+            <summary>
+            Gets or sets a value indicating whether to place the non-indexed properties at the
+            end of the ordered list.
+            </summary>
+            <value>
+              <c>true</c> if to place the non-indexed properties at the end when sorting; otherwise, <c>false</c>
+              to place them at the start when sorting.
+            </value>
+        </member>
+    </members>
+</doc>

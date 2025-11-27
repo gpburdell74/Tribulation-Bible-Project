@@ -1,0 +1,216 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "Tbp.UI.Controls/0.5.100.0001": {
+        "dependencies": {
+          "Adaptive.Intelligence.Shared.UI": "0.92.200.1",
+          "Sam.Jones.Adaptive.Intelligence.Shared": "0.92.200.1",
+          "Tbp.Model": "0.5.100.1",
+          "Adaptive.Intelligence.Csv": "0.92.100.1",
+          "Adaptive.Intelligence.Shared": "0.92.200.1",
+          "Adaptive.Intelligence.Shared.Unsafe": "0.92.100.1"
+        },
+        "runtime": {
+          "Tbp.UI.Controls.dll": {}
+        }
+      },
+      "Microsoft.Win32.SystemEvents/9.0.10": {},
+      "System.CodeDom/9.0.10": {},
+      "System.Drawing.Common/9.0.10": {
+        "dependencies": {
+          "Microsoft.Win32.SystemEvents": "9.0.10"
+        }
+      },
+      "Adaptive.Intelligence.Shared.UI/0.92.200.1": {
+        "dependencies": {
+          "Sam.Jones.Adaptive.Intelligence.Shared": "0.92.200.1",
+          "System.Drawing.Common": "9.0.10"
+        },
+        "runtime": {
+          "Adaptive.Intelligence.Shared.UI.dll": {
+            "assemblyVersion": "0.92.200.1",
+            "fileVersion": "0.92.200.1"
+          }
+        }
+      },
+      "Sam.Jones.Adaptive.Intelligence.Csv/0.92.100.1": {
+        "dependencies": {
+          "Sam.Jones.Adaptive.Intelligence.Shared": "0.92.200.1",
+          "Sam.Jones.Adaptive.Intelligence.Unsafe": "0.92.100.1"
+        },
+        "runtime": {
+          "Adaptive.Intelligence.Csv.dll": {
+            "assemblyVersion": "0.92.100.1",
+            "fileVersion": "0.92.200.12"
+          }
+        }
+      },
+      "Sam.Jones.Adaptive.Intelligence.Shared/0.92.200.1": {
+        "dependencies": {
+          "System.CodeDom": "9.0.10",
+          "System.Drawing.Common": "9.0.10"
+        },
+        "runtime": {
+          "Adaptive.Intelligence.Shared.dll": {
+            "assemblyVersion": "0.92.200.1",
+            "fileVersion": "0.92.200.1"
+          }
+        }
+      },
+      "Sam.Jones.Adaptive.Intelligence.Unsafe/0.92.100.1": {
+        "dependencies": {
+          "Sam.Jones.Adaptive.Intelligence.Shared": "0.92.200.1"
+        },
+        "runtime": {
+          "Adaptive.Intelligence.Shared.Unsafe.dll": {
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      },
+      "Tbp.DataAccess/0.5.100.1": {
+        "dependencies": {
+          "Sam.Jones.Adaptive.Intelligence.Csv": "0.92.100.1",
+          "Sam.Jones.Adaptive.Intelligence.Shared": "0.92.200.1",
+          "Tbp.IO": "0.5.100.1"
+        },
+        "runtime": {
+          "Tbp.DataAccess.dll": {
+            "assemblyVersion": "0.5.100.1",
+            "fileVersion": "0.5.100.1"
+          }
+        }
+      },
+      "Tbp.IO/0.5.100.1": {
+        "dependencies": {
+          "Sam.Jones.Adaptive.Intelligence.Shared": "0.92.200.1"
+        },
+        "runtime": {
+          "Tbp.IO.dll": {
+            "assemblyVersion": "0.5.100.1",
+            "fileVersion": "0.5.100.1"
+          }
+        }
+      },
+      "Tbp.Model/0.5.100.1": {
+        "dependencies": {
+          "Sam.Jones.Adaptive.Intelligence.Shared": "0.92.200.1",
+          "Tbp.DataAccess": "0.5.100.1",
+          "Tbp.IO": "0.5.100.1"
+        },
+        "runtime": {
+          "Tbp.Model.dll": {
+            "assemblyVersion": "0.5.100.1",
+            "fileVersion": "0.5.100.1"
+          }
+        }
+      },
+      "Adaptive.Intelligence.Csv/0.92.100.1": {
+        "runtime": {
+          "Adaptive.Intelligence.Csv.dll": {
+            "assemblyVersion": "0.92.100.1",
+            "fileVersion": "0.92.200.12"
+          }
+        }
+      },
+      "Adaptive.Intelligence.Shared/0.92.200.1": {
+        "runtime": {
+          "Adaptive.Intelligence.Shared.dll": {
+            "assemblyVersion": "0.92.200.1",
+            "fileVersion": "0.92.200.1"
+          }
+        }
+      },
+      "Adaptive.Intelligence.Shared.Unsafe/0.92.100.1": {
+        "runtime": {
+          "Adaptive.Intelligence.Shared.Unsafe.dll": {
+            "assemblyVersion": "0.92.100.1",
+            "fileVersion": "0.92.100.1"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Tbp.UI.Controls/0.5.100.0001": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Microsoft.Win32.SystemEvents/9.0.10": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-P1CEtsxar/RhfoH3r1vc9ra28LLVYphpcFBxyRIEMM/jP3qh4j9TU4sWH2RUhMZX+GbFxZ+zz1oSP2n9MwjshA==",
+      "path": "microsoft.win32.systemevents/9.0.10",
+      "hashPath": "microsoft.win32.systemevents.9.0.10.nupkg.sha512"
+    },
+    "System.CodeDom/9.0.10": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-00dAIR9Zx+F+AaipjaQmudX3VVpzYvT0bKVD3WcJq6om6pKNrldnp5bSR0VV6IlwDBa1HObGD+sTFaT/I9bBng==",
+      "path": "system.codedom/9.0.10",
+      "hashPath": "system.codedom.9.0.10.nupkg.sha512"
+    },
+    "System.Drawing.Common/9.0.10": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-FDakPhIcxHnhslLiz4ZQ+ALpHRpCU3zOep9Mcq+4hL23XwQrzmgJNYvf1tH4kJ/V36wO/ZhRr8nOfiz26P3wKg==",
+      "path": "system.drawing.common/9.0.10",
+      "hashPath": "system.drawing.common.9.0.10.nupkg.sha512"
+    },
+    "Adaptive.Intelligence.Shared.UI/0.92.200.1": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Sam.Jones.Adaptive.Intelligence.Csv/0.92.100.1": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Sam.Jones.Adaptive.Intelligence.Shared/0.92.200.1": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Sam.Jones.Adaptive.Intelligence.Unsafe/0.92.100.1": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Tbp.DataAccess/0.5.100.1": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Tbp.IO/0.5.100.1": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Tbp.Model/0.5.100.1": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Adaptive.Intelligence.Csv/0.92.100.1": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Adaptive.Intelligence.Shared/0.92.200.1": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Adaptive.Intelligence.Shared.Unsafe/0.92.100.1": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

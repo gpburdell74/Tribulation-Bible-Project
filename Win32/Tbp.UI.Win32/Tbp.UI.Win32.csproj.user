@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Compile Update="Books\EditBookDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Chapters\EditChapterDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Chapters\SelectChapterDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="MainDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Books\SelectBookDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Translations\AddTranslationDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Translations\EditTranslationDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Translations\SelectTranslationDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="WaitDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>
