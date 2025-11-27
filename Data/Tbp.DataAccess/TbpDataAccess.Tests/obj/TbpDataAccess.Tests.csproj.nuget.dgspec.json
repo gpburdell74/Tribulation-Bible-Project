@@ -148,7 +148,7 @@
       }
     },
     "D:\\Adaptive.Intelligence\\Framework\\Shared Code Library\\Adaptive.Intelligence.Shared\\Adaptive.Intelligence.Shared.csproj": {
-      "version": "0.91.200.22",
+      "version": "0.92.200.1",
       "restore": {
         "projectUniqueName": "D:\\Adaptive.Intelligence\\Framework\\Shared Code Library\\Adaptive.Intelligence.Shared\\Adaptive.Intelligence.Shared.csproj",
         "projectName": "Sam.Jones.Adaptive.Intelligence.Shared",
@@ -193,26 +193,6 @@
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
-          "dependencies": {
-            "Microsoft.NET.ILLink.Tasks": {
-              "suppressParent": "All",
-              "target": "Package",
-              "version": "[9.0.10, )",
-              "autoReferenced": true
-            },
-            "Newtonsoft.Json": {
-              "target": "Package",
-              "version": "[13.0.3, )"
-            },
-            "System.CodeDom": {
-              "target": "Package",
-              "version": "[9.0.7, )"
-            },
-            "System.Drawing.Common": {
-              "target": "Package",
-              "version": "[9.0.7, )"
-            }
-          },
           "imports": [
             "net461",
             "net462",
